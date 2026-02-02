@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gloria Tao | 陶菲</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@300;400;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* 配色方案：更加柔和的米色与深绿 */
+            --bg-primary: #F9F8F4;
+            --bg-secondary: #EBEAE4;
+            --text-primary: #1F2221;
+            --text-secondary: #585858;
+            --text-tertiary: #929292;
+            --accent: #2F4F4F; /* 深岩灰绿 */
+            --accent-hover: #406060;
+            --border: #DCD8CF;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'DM Sans', 'Noto Serif SC', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 2.5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+        .logo { display: flex; flex-direction: column; }
+        .logo-en {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+        .logo-cn {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            letter-spacing: 0.25em;
+            margin-top: -5px;
+        }
+        nav { display: flex; gap: 2rem; }
+        nav a {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        nav a:hover { color: var(--accent); }
+        nav a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+            background-color: var(--accent); transition: width 0.3s ease;
+        }
+        nav a:hover::after { width: 100%; }
+
+        /* --- Hero Section --- */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem 4rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+        .hero-text h1 span { font-style: italic; color: var(--accent); }
+        .hero-text p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 480px;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 300;
+        }
+        
+        /* 个人简介卡片设计 */
+        .hero-bio {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+        .hero-bio::before {
+            content: "About Me";
+            position: absolute;
+            top: -0.8rem;
+            left: 2rem;
+            background: var(--bg-primary);
+            padding: 0 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+        }
+        .bio-content {
+            font-family: 'Noto Serif SC', serif;
+            color: var(--text-secondary);
+        }
+        .bio-placeholder {
+            color: var(--text-tertiary);
+            font-style: italic;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .bio-placeholder::before {
+            content: ''; width: 20px; height: 1px; background: var(--text-tertiary);
+        }
+
+        /* --- Categories Filter --- */
+        .filter-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 2rem 3rem;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+        }
+        .line { flex: 1; height: 1px; background: var(--border); }
+        
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .category-btn {
+            padding: 0.5rem 1.2rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .category-btn:hover, .category-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        /* --- Grid System --- */
+        .cards-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 默认3列 */
+            gap: 2rem;
+        }
+
+        /* --- Card Design --- */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+            cursor: pointer;
+            overflow: hidden;
+            height: 100%; /* 确保卡片等高 */
+        }
+        
+        /* 隐藏动画类 */
+        .card.hidden {
+            display: none; 
+        }
+        .card.fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-color: var(--accent);
+        }
+
+        .card-image {
+            height: 200px;
+            width: 100%;
+            background-color: var(--bg-secondary);
+            /* 这里使用渐变模拟图片，后续你可以换成 <img src="..."> */
+            background: linear-gradient(135deg, #e0ded8 0%, #efede8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        /* 给不同的卡片一点不同的色调，模拟封面图 */
+        .card:nth-child(even) .card-image { background: linear-gradient(135deg, #d8e0de 0%, #e8efec 100%); }
+        .card:nth-child(3n) .card-image { background: linear-gradient(135deg, #e0d8d8 0%, #efe8e8 100%); }
+
+        .card-content {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+            color: var(--text-primary);
+        }
+
+        .card-excerpt {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1; /* 推到底部 */
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--bg-secondary);
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        .read-more {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            opacity: 0;
+            transform: translateX(-5px);
+            transition: all 0.3s ease;
+            color: var(--accent);
+            font-weight: 500;
+        }
+        .card:hover .read-more {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* --- Featured Card Logic --- */
+        .card.featured {
+            grid-column: span 2; /* 占据两列 */
+            flex-direction: row;
+        }
+        .card.featured .card-image {
+            height: auto;
+            width: 50%;
+            background: linear-gradient(135deg, #2D4A3E 0%, #1A2E26 100%); /* 特色卡片用深色背景 */
+        }
+        .card.featured .card-content {
+            width: 50%;
+            justify-content: center;
+            padding: 3rem;
+        }
+        .card.featured .card-title { font-size: 1.5rem; }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            padding: 4rem 2rem;
+            margin-top: auto;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; }
+        .footer-links a { color: #888; text-decoration: none; margin-left: 1.5rem; font-size: 0.85rem; transition: color 0.3s; }
+        .footer-links a:hover { color: #fff; }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .card.featured { grid-column: span 2; }
+            .hero { grid-template-columns: 1fr; gap: 2rem; }
+            .hero-text h1 { font-size: 2.5rem; }
+        }
+        @media (max-width: 600px) {
+            .cards-grid { grid-template-columns: 1fr; }
+            .card.featured { grid-column: span 1; flex-direction: column; }
+            .card.featured .card-image, .card.featured .card-content { width: 100%; }
+            .card.featured .card-image { height: 250px; }
+            .header-content { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            nav { gap: 1rem; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-en">Gloria Tao</div>
+                <div class="logo-cn">陶 菲</div>
+            </div>
+            <nav>
+                <a href="#works">作品</a>
+                <a href="#about">关于</a>
+                <a href="mailto:your-email@example.com">联系</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="hero-text">
+            <h1>Reflections on <br><span>Society</span>, Philosophy & Culture</h1>
+            <p>在宏大的社会叙事中寻找个体的坐标，用哲学思辨抵抗虚无。这里存放着我的观察、阅读与游戏体验。</p>
+        </div>
+        <div class="hero-bio">
+            <div class="bio-content">
+                <p>Gloria Tao / 陶菲</p>
+                <br>
+                <p class="bio-placeholder">Bio updating... / 个人简介撰写中</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="filter-section" id="works">
+        <div class="section-header">
+            <h2>Selected Works</h2>
+            <div class="line"></div>
+        </div>
+        <div class="categories">
+            <button class="category-btn active" data-filter="all">全部</button>
+            <button class="category-btn" data-filter="society">社会观察</button>
+            <button class="category-btn" data-filter="philosophy">哲学笔记</button>
+            <button class="category-btn" data-filter="essay">随笔</button>
+            <button class="category-btn" data-filter="literature">文学评论</button>
+            <button class="category-btn" data-filter="film">光影笔记</button>
+            <button class="category-btn" data-filter="game">游戏测评</button>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        
+        <article class="card featured" data-category="society">
+            <div class="card-image"></div>
+            <div class="card-content">
+                <div class="card-tag">社会观察</div>
+                <h3 class="card-title">挂件文化：后现代生活中的身份锚点</h3>
+                <p class="card-excerpt">在一个身份碎片化、情感连接稀薄的世界里，人需要一个可触摸的、可见的、属于自己的锚点。挂件是一种低成本的存在宣言，它向原子化的社会发出微弱但确定的信号。</p>
+                <div class="card-footer">
+                    <span class="date">2025.01.20</span>
+                    <span class="read-more">Read Article →</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="philosophy">
+            <div class="card-image"></div>
+            <div class="card-content">
+                <div class="card-tag">哲学笔记</div>
+                <h3 class="card-title">休谟的因果怀疑与佛教缘起论</h3>
+                <p class="card-excerpt">休谟说因果只是习惯，佛教说一切缘起——两者都否定“第一因”，但一个在认识论层面，一个在本体论层面。这种跨越时空的互文令人着迷。</p>
+                <div class="card-footer">
+                    <span class="date">2025.01.15</span>
+                    <span class="read-more">Read Article →</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="literature">
+            <div class="card-image"></div>
+            <div class="card-content">
+                <div class="card-tag">文学评论</div>
+                <h3 class="card-title">《屈原》的话语机制：郭沫若历史剧的后结构主义解读</h3>
+                <p class="card-excerpt">从巴赫金、福柯的理论框架出发，分析《屈原》如何通过话语位置的建构产生“轰动效应”，以及历史人物如何被重塑为政治符号。</p>
+                <div class="card-footer">
+                    <span class="date">2024.12.10</span>
+                    <span class="read-more">Read Article →</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="society">
+            <div class="card-image"></div>
+            <div class="card-content">
+                <div class="card-tag">社会观察</div>
+                <h3 class="card-title">福利姬现象：符号、权力与欲望的交织</h3>
+                <p class="card-excerpt">她们在一个剥削性的结构里寻找生存策略，这个策略可能带来收益，但不改变结构本身的剥削性质。这不仅是性别的议题，更是资本异化的极致体现。</p>
+                <div class="card-footer">
+                    <span class="date">2025.01.05</span>
+                    <span class="read-more">Read Article →</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="essay">
+            <div class="card-image"></div>
+            <div class="card-content">
+                <div class="card-tag">随笔</div>
+                <h3 class="card-title">关于喜欢：投射、看见与选择</h3>
+                <p class="card-excerpt">喜欢一个人可能就是拉康说的自我投射。但有没有一种喜欢是真的“看到”对方？看到他的平庸和缺陷，然后还是想靠近他。这或许才是爱的开始。</p>
+                <div class="card-footer">
+                    <span class="date">2024.11.20</span>
+                    <span class="read-more">Read Article →</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="film">
+            <div class="card-image"></div>
+            <div class="card-content">
+                <div class="card-tag">光影笔记</div>
+                <h3 class="card-title">是枝裕和镜头下的“非血缘”羁绊</h3>
+                <p class="card-excerpt">（待更新）重看《小偷家族》与《掮客》，探讨当家庭结构崩塌后，人与人之间依靠什么重新建立连接...</p>
+                <div class="card-footer">
+                    <span class="date">Pending</span>
+                    <span class="read-more">Coming Soon</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="game">
+            <div class="card-image"></div>
+            <div class="card-content">
+                <div class="card-tag">游戏测评</div>
+                <h3 class="card-title">《极乐迪斯科》：作为意识形态战场的游戏文本</h3>
+                <p class="card-excerpt">（待更新）它不是一个让玩家“爽”的游戏，而是一场关于政治光谱、存在主义危机与自我毁灭的醉酒漫步...</p>
+                <div class="card-footer">
+                    <span class="date">Pending</span>
+                    <span class="read-more">Coming Soon</span>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">Gloria Tao</div>
+            <div class="footer-links">
+                <a href="#">WeChat</a>
+                <a href="#">Email</a>
+                <a href="#">Douban</a>
+            </div>
+            <div style="font-size: 0.8rem; color: #666;">© 2025 Gloria Tao. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript 筛选逻辑
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.category-btn');
+            const cards = document.querySelectorAll('.card');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // 1. 移除所有按钮的 active 状态
+                    buttons.forEach(b => b.classList.remove('active'));
+                    // 2. 激活当前点击的按钮
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    cards.forEach(card => {
+                        // 移除动画类，以便重新触发
+                        card.classList.remove('fade-in');
+                        
+                        // 获取卡片的分类
+                        const cardCategory = card.getAttribute('data-category');
+
+                        if (filterValue === 'all' || filterValue === cardCategory) {
+                            card.classList.remove('hidden');
+                            // 稍微延迟一点加动画，增加流畅感
+                            setTimeout(() => card.classList.add('fade-in'), 10);
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
